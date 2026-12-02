@@ -1,0 +1,13 @@
+node_modules
+.next
+.open-next
+.open-next-bundle
+.pages-upload
+.wrangler
+.env*.local
+.dev.vars
+.vercel
+next-env.d.ts
+*.tsbuildinfo
+mockup
+.ruff_cache
