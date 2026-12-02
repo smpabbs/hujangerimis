@@ -20,18 +20,23 @@ export async function loginAction(_prev: LoginState, formData: FormData): Promis
   }
 
   let email: string | null = null;
-  const { data } = await anon.rpc("get_email_by_username", { p_username: identifier });
-  email = (data as string | null) ?? null;
+  // Boleh isi username LMS atau alamat email akun.
+  if (identifier.includes("@")) {
+    email = identifier;
+  } else {
+    const { data } = await anon.rpc("get_email_by_username", { p_username: identifier });
+    email = (data as string | null) ?? null;
 
-  if (!email) {
-    const { data: profil } = await lms
-      .from("profiles")
-      .select("email")
-      .in("role", STAF)
-      .ilike("username", identifier)
-      .limit(1)
-      .maybeSingle();
-    email = (profil as { email: string } | null)?.email ?? null;
+    if (!email) {
+      const { data: profil } = await lms
+        .from("profiles")
+        .select("email")
+        .in("role", STAF)
+        .ilike("username", identifier)
+        .limit(1)
+        .maybeSingle();
+      email = (profil as { email: string } | null)?.email ?? null;
+    }
   }
   if (!email) return { error: "Username tidak ditemukan di LMS." };
 
