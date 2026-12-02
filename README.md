@@ -87,13 +87,26 @@ npm run typecheck
 npm run build
 ```
 
+## Deploy (Cloudflare Pages)
+
+- URL produksi: **https://hujangerimis.pages.dev** (proyek Pages `hujangerimis`).
+- Next.js dijalankan lewat **OpenNext** (`@opennextjs/cloudflare`), lalu dipak ke mode
+  `_worker.js` Pages oleh `scripts/siapkan-pages.mjs` (memasang `require` Node dan
+  melayani aset lewat binding `ASSETS`).
+- Manual: `npm run deploy:cf` (build + pak + deploy).
+- Otomatis: `.github/workflows/deploy-cloudflare.yml` deploy setiap push ke `main`.
+  Butuh repo secret `CLOUDFLARE_API_TOKEN` (scope Cloudflare Pages: Edit) dan
+  `CLOUDFLARE_ACCOUNT_ID`; tanpa token job dilewati.
+- Kunci Supabase untuk runtime diatur di **Settings → Variables** proyek Pages,
+  bukan di repo (`.env.local` tidak di-commit).
+
 ## Catatan teknis
 
 - Next.js 16 App Router + TypeScript, CSS biasa (`src/app/globals.css`), tanpa framework UI.
 - Desain: arah **Soft UI Evolution** dari skill `ui-ux-pro-max` — teal `#0D9488`, latar `#F0FDFA`,
   aksen amber, Fira Sans + Fira Code (`next/font`), kartu radius 18, bayangan lembut, focus ring teal.
   Mockup perbandingan ada di `mockup/` (A/B/C).
-- Animasi: **anime.js v4** (`src/components/KartuPeriode.tsx`, `DuaKartu.tsx`) — buka/tutup
+- Animasi: **anime.js v4** (`DuaKartu.tsx`, `FormPeriode.tsx`) — buka/tutup
   kartu, stagger isian, denyut kartu lain, notifikasi, toast, konfeti. Titik "belum diisi"
   berdenyut lewat CSS dan berhenti kalau `prefers-reduced-motion`.
 - Kartu tertutup memakai `inert` + `aria-hidden` supaya isian tidak bisa di-tab saat tersembunyi.
