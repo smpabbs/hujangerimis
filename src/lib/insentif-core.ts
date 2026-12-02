@@ -70,6 +70,7 @@ export interface Me {
   status: string | null;
   is_penulis_soal: boolean | null;
   is_soal_validator: boolean | null;
+  username?: string | null;
 }
 
 /** Semua guru aktif unit ini boleh mengisi (bukan hanya penulis soal). */
@@ -78,9 +79,11 @@ export function bolehIsi(me: Me, sekolahId: string): boolean {
 }
 
 /** Hanya admin yang boleh melihat rekap & nominal (guru tidak). */
-export function bolehRekap(me: Me): boolean {
+export function bolehRekap(me: Me, tambahan: readonly string[] = []): boolean {
   if (me.status !== "aktif") return false;
-  return me.role === "admin" || me.role === "admin_keuangan";
+  if (me.role === "admin" || me.role === "admin_keuangan") return true;
+  const u = me.username?.toLowerCase();
+  return !!u && tambahan.some((t) => t.trim().toLowerCase() === u);
 }
 
 export interface KlaimRow {

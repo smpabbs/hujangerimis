@@ -15,7 +15,7 @@ export const getMe = cache(async (): Promise<Me | null> => {
 
   const { data: profil } = await lms
     .from("profiles")
-    .select("id,nama,role,sekolah_id,status,is_penulis_soal,is_soal_validator")
+    .select("id,nama,role,sekolah_id,status,is_penulis_soal,is_soal_validator,username")
     .eq("id", user.id)
     .maybeSingle();
 

@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { requireMe } from "@/lib/guards";
 import { data } from "@/lib/supabase/data";
 import { lms } from "@/lib/supabase/lms";
-import { SEKOLAH_ID } from "@/lib/env";
+import { ADMIN_TAMBAHAN, SEKOLAH_ID } from "@/lib/env";
 import {
   SEMESTER,
   TAHUN_AJARAN,
@@ -84,7 +84,7 @@ export async function simpanPeriode(_prev: FormState, formData: FormData): Promi
 
 export async function simpanPenilaian(_prev: FormState, formData: FormData): Promise<FormState> {
   const me = await requireMe();
-  if (!bolehRekap(me)) return { error: "Hanya admin yang boleh menilai." };
+  if (!bolehRekap(me, ADMIN_TAMBAHAN)) return { error: "Hanya admin yang boleh menilai." };
 
   const id = String(formData.get("id") ?? "");
   const mentah = String(formData.get("insentif") ?? "").trim();

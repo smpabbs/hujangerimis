@@ -53,6 +53,7 @@ Tidak ada input rekening maupun WhatsApp.
 |---|---|
 | guru SMP ABBS Surakarta yang aktif | mengisi klaim |
 | role `admin` / `admin_keuangan` (unit ABBS atau tanpa unit) | `/rekap`, isi nominal, verifikasi |
+| username di `ADMIN_TAMBAHAN` (pisah koma, tanpa ubah role LMS) | `/rekap`, isi nominal, verifikasi |
 | guru unit lain / staf ABBS yang bukan guru | ditolak saat login atau tidak melihat form |
 
 Aplikasi hanya untuk unit **SMP ABBS Surakarta** (`NEXT_PUBLIC_SEKOLAH_ID`). Nominal &

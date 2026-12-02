@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { requireMe } from "@/lib/guards";
 import { bolehRekap, TAHUN_AJARAN } from "@/lib/insentif-core";
+import { ADMIN_TAMBAHAN } from "@/lib/env";
 import { lms } from "@/lib/supabase/lms";
 import { logoutAction } from "@/app/login/actions";
 
@@ -8,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const me = await requireMe();
-  const admin = bolehRekap(me);
+  const admin = bolehRekap(me, ADMIN_TAMBAHAN);
 
   const { data: sekolah } = me.sekolah_id
     ? await lms.from("sekolah").select("nama").eq("id", me.sekolah_id).maybeSingle()

@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { requireMe } from "@/lib/guards";
 import { listMine } from "@/lib/insentif";
 import { bolehIsi, bolehRekap } from "@/lib/insentif-core";
-import { SEKOLAH_ID } from "@/lib/env";
+import { ADMIN_TAMBAHAN, SEKOLAH_ID } from "@/lib/env";
 import DuaKartu from "@/components/DuaKartu";
 
 export const dynamic = "force-dynamic";
@@ -15,7 +15,7 @@ export default async function Beranda({
   const me = await requireMe();
 
   if (!bolehIsi(me, SEKOLAH_ID)) {
-    if (bolehRekap(me)) redirect("/rekap");
+    if (bolehRekap(me, ADMIN_TAMBAHAN)) redirect("/rekap");
     return (
       <div className="card">
         <h1 style={{ fontSize: 22 }}>Akun belum terdaftar</h1>

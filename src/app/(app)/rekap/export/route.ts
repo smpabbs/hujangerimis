@@ -1,5 +1,6 @@
 import { getMe } from "@/lib/me";
 import { listSemua } from "@/lib/insentif";
+import { ADMIN_TAMBAHAN } from "@/lib/env";
 import {
   LABEL_KOMPONEN,
   bolehRekap,
@@ -18,7 +19,7 @@ function sel(nilai: unknown): string {
 
 export async function GET() {
   const me = await getMe();
-  if (!me || !bolehRekap(me)) {
+  if (!me || !bolehRekap(me, ADMIN_TAMBAHAN)) {
     return new Response("Tidak berhak.", { status: 403 });
   }
 

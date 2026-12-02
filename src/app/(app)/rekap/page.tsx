@@ -8,13 +8,14 @@ import {
   TAHUN_AJARAN,
 } from "@/lib/insentif-core";
 import RekapTable from "@/components/RekapTable";
+import { ADMIN_TAMBAHAN } from "@/lib/env";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Rekap insentif" };
 
 export default async function RekapPage() {
   const me = await requireMe();
-  if (!bolehRekap(me)) redirect("/");
+  if (!bolehRekap(me, ADMIN_TAMBAHAN)) redirect("/");
 
   const rows = await listSemua();
   const ringkas = ringkasPeriode(rows);

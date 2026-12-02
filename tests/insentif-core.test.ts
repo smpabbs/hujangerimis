@@ -160,6 +160,14 @@ describe("hak akses", () => {
     expect(bolehRekap(validator)).toBe(false);
     expect(bolehRekap(guru)).toBe(false);
   });
+
+  it("username tambahan dari env boleh rekap", () => {
+    const g = { ...guru, username: "muamar.fariq" };
+    expect(bolehRekap(g, ["muamar.fariq"])).toBe(true);
+    expect(bolehRekap(g, ["Muamar.Fariq"])).toBe(true);
+    expect(bolehRekap(g, [])).toBe(false);
+    expect(bolehRekap({ ...g, username: "orang.lain" }, ["muamar.fariq"])).toBe(false);
+  });
 });
 
 describe("format", () => {
