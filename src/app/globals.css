@@ -205,14 +205,23 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2; marg
 
 .ceklist {
   border: 1px solid #d7f1ec; border-radius: 12px; padding: 12px;
-  margin: 0; display: flex; flex-wrap: wrap; gap: 8px; background: #f8fffe;
+  margin: 0; display: grid; gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: #f8fffe;
 }
 .ceklist legend { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4f7c77; padding: 0 4px; }
 .cek {
-  display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px;
-  background: #fff; border: 1px solid #d7f1ec; border-radius: 999px; padding: 5px 10px; cursor: pointer;
+  display: flex; align-items: center; gap: 7px; font-size: 12px; min-width: 0; min-height: 42px;
+  background: #fff; border: 1px solid #d7f1ec; border-radius: 10px; padding: 7px 10px; cursor: pointer;
   transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
+.cek span { min-width: 0; overflow-wrap: anywhere; }
+@media (min-width: 720px) { .ceklist { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* 14 mapel: dua kartu terakhir dilebarkan supaya baris bawah rata kanan-kiri. */
+@media (min-width: 720px) and (max-width: 979px) {
+  .cek:nth-last-child(2), .cek:last-child { grid-column: span 2; }
+}
+@media (min-width: 980px) { .ceklist { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
 .cek:hover { border-color: var(--line-strong); }
 .cek input { width: 14px; height: 14px; margin: 0; accent-color: var(--green); }
 .cek:has(input:checked) { background: var(--green-soft); border-color: #5eead4; color: var(--green-deep); font-weight: 600; }
