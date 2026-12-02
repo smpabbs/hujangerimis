@@ -27,10 +27,6 @@ export default async function RekapPage() {
 
   const [rows, partisipasi] = await Promise.all([listSemua(), ringkasPartisipasi()]);
 
-  const totalInsentif = rows.reduce((a, r) => a + (r.insentif ?? 0), 0);
-  const terverifikasi = rows.filter((r) => r.status === "diverifikasi").length;
-  const guruMengisi = new Set(rows.map((r) => r.guru_id)).size;
-
   const kartu = PERIODE.map((p) => {
     const isi = rows.filter((r) => r.periode === p);
     const sudah = p === "PTS" ? partisipasi.pts.sudah.length : partisipasi.asas.sudah.length;
@@ -54,31 +50,6 @@ export default async function RekapPage() {
             Ringkasan pengisian guru SMP ABBS Surakarta. Pilih kartu form untuk melihat rincian
             dan mengisi nominal.
           </p>
-        </div>
-      </div>
-
-      <div className="stats">
-        <div className="stat">
-          <div className="stat__label">Guru mengisi</div>
-          <div className="stat__value">
-            {guruMengisi}
-            <span className="stat__sub">/{partisipasi.total}</span>
-          </div>
-        </div>
-        <div className="stat">
-          <div className="stat__label">Baris klaim</div>
-          <div className="stat__value">{rows.length}</div>
-        </div>
-        <div className="stat">
-          <div className="stat__label">Terverifikasi</div>
-          <div className="stat__value">
-            {terverifikasi}
-            <span className="stat__sub">/{rows.length}</span>
-          </div>
-        </div>
-        <div className="stat stat--lebar">
-          <div className="stat__label">Total insentif</div>
-          <div className="stat__value">{formatRupiah(totalInsentif)}</div>
         </div>
       </div>
 
