@@ -4,6 +4,7 @@ import { bolehRekap, TAHUN_AJARAN } from "@/lib/insentif-core";
 import { ADMIN_TAMBAHAN } from "@/lib/env";
 import { lms } from "@/lib/supabase/lms";
 import { logoutAction } from "@/app/login/actions";
+import { SEKOLAH_NAMA } from "@/lib/env";
 
 export const dynamic = "force-dynamic";
 
@@ -61,7 +62,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <main className="wrap">{children}</main>
 
       <footer className="wrap foot">
-        Insentif pembuat soal PTS &amp; ASAS {TAHUN_AJARAN} · SMP unit Al Abidin
+        Insentif PTS &amp; ASAS {TAHUN_AJARAN} · {SEKOLAH_NAMA}
       </footer>
     </>
   );

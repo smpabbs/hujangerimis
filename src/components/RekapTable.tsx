@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import { formatRupiah, LABEL_KOMPONEN, type KlaimRow } from "@/lib/insentif-core";
 import { simpanPenilaian, type FormState } from "@/lib/insentif-actions";
 
-function Baris({ row }: { row: KlaimRow }) {
+function Baris({ row, tampilPeriode }: { row: KlaimRow; tampilPeriode: boolean }) {
   const [state, action, pending] = useActionState<FormState, FormData>(simpanPenilaian, {});
   const terverifikasi = row.status === "diverifikasi";
   const komp = LABEL_KOMPONEN[row.komponen];
@@ -12,15 +12,15 @@ function Baris({ row }: { row: KlaimRow }) {
   return (
     <tr>
       <td>
-        <b>{row.nama}</b>
-        <br />
-        <span className="muted" style={{ fontSize: 11.5 }}>{row.unit ?? "-"}</span>
+        <span className="nama-sel">{row.nama}</span>
       </td>
-      <td className="nowrap">
-        <span className={`badge ${row.periode === "PTS" ? "badge--gold" : "badge--muted"}`}>
-          {row.periode}
-        </span>
-      </td>
+      {tampilPeriode && (
+        <td className="nowrap">
+          <span className={`badge ${row.periode === "PTS" ? "badge--gold" : "badge--muted"}`}>
+            {row.periode}
+          </span>
+        </td>
+      )}
       <td>
         {komp.label}
         <br />
@@ -30,8 +30,8 @@ function Baris({ row }: { row: KlaimRow }) {
         {row.jumlah} {komp.satuan}
       </td>
       <td className="nowrap">{row.kepanitiaan ?? "Bukan panitia"}</td>
-      <td colSpan={2}>
-        <form action={action} style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
+      <td>
+        <form className="nilai" action={action}>
           <input type="hidden" name="id" value={row.id} />
           <input
             name="insentif"
@@ -40,49 +40,51 @@ function Baris({ row }: { row: KlaimRow }) {
             step={1000}
             defaultValue={row.insentif ?? ""}
             placeholder="nominal"
-            style={{ width: 110 }}
             aria-label={`Insentif ${row.nama} ${komp.label} ${row.periode}`}
           />
           <input
             name="catatan"
             type="text"
             defaultValue={row.catatan ?? ""}
-            placeholder="catatan (opsional)"
-            style={{ width: 130 }}
+            placeholder="catatan"
             aria-label="Catatan"
           />
-          <button className="btn btn--sm btn--primary" type="submit" disabled={pending}>
+          <button className={`btn btn--sm ${terverifikasi ? "btn--ghost" : "btn--primary"}`} type="submit" disabled={pending}>
             {pending ? "…" : terverifikasi ? "Ubah" : "Verifikasi"}
           </button>
+          {state.error && <span className="nilai__pesan nilai__pesan--error">{state.error}</span>}
+          {state.ok && <span className="nilai__pesan nilai__pesan--ok">Tersimpan</span>}
         </form>
-        {state.error && (
-          <div style={{ color: "var(--danger)", fontSize: 11.5, marginTop: 3 }}>{state.error}</div>
-        )}
-        {state.ok && <div style={{ color: "var(--ok)", fontSize: 11.5, marginTop: 3 }}>Tersimpan</div>}
       </td>
       <td className="nowrap mono">{formatRupiah(row.insentif)}</td>
     </tr>
   );
 }
 
-export default function RekapTable({ rows }: { rows: KlaimRow[] }) {
+export default function RekapTable({
+  rows,
+  tampilPeriode = true,
+}: {
+  rows: KlaimRow[];
+  tampilPeriode?: boolean;
+}) {
   return (
     <div className="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>Guru / Unit</th>
-            <th>Periode</th>
+            <th>Guru</th>
+            {tampilPeriode && <th>Form</th>}
             <th>Komponen / Mapel</th>
             <th>Jumlah</th>
             <th>Kepanitiaan</th>
-            <th colSpan={2}>Insentif &amp; verifikasi</th>
+            <th>Insentif &amp; verifikasi</th>
             <th>Nominal</th>
           </tr>
         </thead>
         <tbody>
           {rows.map((row) => (
-            <Baris key={row.id} row={row} />
+            <Baris key={row.id} row={row} tampilPeriode={tampilPeriode} />
           ))}
         </tbody>
       </table>

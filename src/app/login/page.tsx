@@ -64,7 +64,7 @@ export default async function LoginPage({
                 ) : (
                   <ul className="progres__list progres__list--sudah">
                     {k.data.sudah.map((n) => (
-                      <li key={n}>{n}</li>
+                      <li key={n} title={n}>{n}</li>
                     ))}
                   </ul>
                 )}
@@ -77,7 +77,7 @@ export default async function LoginPage({
                 ) : (
                   <ul className="progres__list progres__list--belum">
                     {k.data.belum.map((n) => (
-                      <li key={n}>{n}</li>
+                      <li key={n} title={n}>{n}</li>
                     ))}
                   </ul>
                 )}

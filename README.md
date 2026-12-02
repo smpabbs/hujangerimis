@@ -44,7 +44,8 @@ Tidak ada input rekening maupun WhatsApp.
    sehingga kartu lain tidak terlihat.
 3. `/isi/[periode]` — form komponen satu periode. Setelah disimpan, kembali ke `/` dan
    notifikasi langsung menunjuk form yang belum diisi (tombol **Isi PTS/ASAS**).
-4. `/rekap` — **hanya admin**: isi nominal + verifikasi, unduh CSV.
+4. `/rekap` — **hanya admin**: ringkasan progres + dua kartu form (PTS/ASAS). Klik kartu
+   untuk membuka rincian, isi nominal, verifikasi, dan **Export Excel** (`.xlsx` berwarna).
 4. Periode yang sudah diverifikasi terkunci di halaman guru.
 
 ## Hak akses (dibaca dari tabel `profiles` LMS)
