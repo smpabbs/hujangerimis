@@ -72,7 +72,7 @@ export default async function RekapPage() {
                   {k.sudah}/{partisipasi.total}
                 </b>
               </div>
-              <div className="bar" aria-hidden="true">
+              <div className="rekap-bar" aria-hidden="true">
                 <span style={{ width: `${k.persen}%` }} />
               </div>
             </div>
