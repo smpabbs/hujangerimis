@@ -57,7 +57,9 @@ export const KEPANITIAAN = [
   "Sekretaris",
   "Bendahara",
   "Tim Teknis",
-  "Anggota Panitia",
+  "SC",
+  "Admin",
+  "PPS",
 ] as const;
 
 export const MAKS_JUMLAH = 5000;

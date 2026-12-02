@@ -24,7 +24,7 @@ Mengikuti form lama **"Checklist PSAS 1 2526"** (`X:\Downloads\Checklist PSAS 1 
 Per periode juga ada isian **mata pelajaran** (ceklist, boleh lebih dari satu; 14 mapel
 gabungan dari "Checklist PSAS 1 2526" dan form lama `ProgressUjian`) dan **kepanitiaan**
 (dropdown, ada opsi "Bukan panitia"; opsi lain: Ketua Panitia, Sekretaris, Bendahara,
-Tim Teknis, Anggota Panitia — mengikuti nilai yang muncul di file referensi).
+Tim Teknis, SC, Admin, PPS).
 
 **PTS dan ASAS adalah dua form terpisah**: masing-masing kartu punya tombol simpan sendiri,
 jadi guru bisa mengirim PTS tanpa menunggu ASAS.
